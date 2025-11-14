@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8FABD4">
+    <meta name="description" content="Secc Vape - Platform Jual Beli Vape Terpercaya">
+    <title>Secc Vape - Jual Beli Vape</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiU2VjYyBWYXBlIiwic2hvcnRfbmFtZSI6IlNlY2NWYXBlIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiNFRkVDRTMiLCJ0aGVtZV9jb2xvciI6IiM4RkFCRDQiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLCUzY3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxOTInIGhlaWdodD0nMTkyJyUzZSUzY3JlY3QgZmlsbD0nJTIzOEZBQkQ0JyB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5MicvJTNlJTNjdGV4dCB4PSc1MCUyNScgeT0nNTAlMjUnIGZvbnQtc2l6ZT0nOTAnIGZpbGw9JyUyM0VGRUNFMycgZm9udC1mYW1pbHk9J0FyaWFsJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkb21pbmFudC1iYXNlbGluZT0nbWlkZGxlJyUzZVNWJTNjL3RleHQlM2UlM2Mvc3ZnJTNlIiwic2l6ZXMiOiIxOTJ4MTkyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifSx7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM2NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMiclM2UlM2NyZWN0IGZpbGw9JyUyMzhGQUJENCcgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInLyUzZSUzY3RleHQgeD0nNTAlMjUnIHk9JzUwJTI1JyBmb250LXNpemU9JzI0MCcgZmlsbD0nJTIzRUZFQ0UzJyBmb250LWZhbWlseT0nQXJpYWwnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGRvbWluYW50LWJhc2VsaW5lPSdtaWRkbGUnJTNlU1YlM2MvdGV4dCUzZSUzYy9zdmclM2UiLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    <style>
+        :root {
+            --primary: #8FABD4;
+            --secondary: #EFECE3;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, var(--secondary), #ffffff);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: var(--primary);
+            box-shadow: 0 4px 12px rgba(143, 171, 212, 0.3);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary) !important;
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary), #7a98c4);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 40px 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 25px;
+            border: 3px solid var(--primary);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #7a98c4;
+            box-shadow: 0 0 0 4px rgba(143, 171, 212, 0.2);
+        }
+
+        .btn-search {
+            padding: 15px 40px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-search:hover {
+            background: #7a98c4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(143, 171, 212, 0.4);
+        }
+
+        /* Filter Buttons */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: var(--dark);
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Product Section */
+        .products-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            margin-bottom: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(143, 171, 212, 0.3);
+        }
+
+        .product-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary), #b8c9e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-image i {
+            font-size: 80px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .product-badge.new {
+            background: var(--success);
+            color: white;
+        }
+
+        .product-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            color: #6c757d;
+            margin-bottom: 15px;
+            flex-grow: 1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-buy:hover {
+            background: #7a98c4;
+            transform: scale(1.02);
+        }
+
+        /* Modal */
+        .modal-content {
+            border-radius: 25px;
+            border: none;
+        }
+
+        .modal-header {
+            background: var(--primary);
+            color: white;
+            padding: 25px;
+            border: none;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-product-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-product-icon i {
+            font-size: 70px;
+            color: var(--primary);
+        }
+
+        .btn-cancel, .btn-confirm {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-confirm {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #c82333;
+        }
+
+        .btn-confirm:hover {
+            background: #7a98c4;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+            transition: right 0.3s;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-body {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            background: var(--secondary);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 2px solid var(--secondary);
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 15px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-checkout:hover {
+            background: #218838;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1040;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 100px;
+            color: var(--primary);
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .btn-search {
+                width: 100%;
+            }
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1060;
+        }
+
+        .custom-toast {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-smoking"></i> Secc Vape
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background: rgba(255,255,255,0.3);">
+                <span class="navbar-toggler-icon" style="filter: brightness(0) invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home"><i class="fas fa-home"></i> Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#catalog"><i class="fas fa-th"></i> Katalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="cartBtn" style="position: relative;">
+                            <i class="fas fa-shopping-cart"></i> Keranjang
+                            <span class="cart-badge" id="cartBadge">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <h1 class="hero-title"><i class="fas fa-smoking"></i> Secc Vape</h1>
+            <p class="hero-subtitle">Platform Jual Beli Vape Terpercaya - New & Second</p>
+            <div class="age-badge"><i class="fas fa-id-card"></i> Khusus 18+ Tahun</div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section" id="catalog">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Cari vape yang kamu inginkan...">
+                    <button class="btn-search" id="searchBtn"><i class="fas fa-search"></i> Cari</button>
+                </div>
+                <div class="filter-container">
+                    <button class="filter-btn active" data-filter="all"><i class="fas fa-th"></i> Semua</button>
+                    <button class="filter-btn" data-filter="new"><i class="fas fa-star"></i> Baru</button>
+                    <button class="filter-btn" data-filter="second"><i class="fas fa-recycle"></i> Second</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-fire"></i> Katalog Produk</h2>
+            <div class="row" id="productCatalog"></div>
+        </div>
+    </section>
+
+    <!-- Purchase Modal -->
+    <div class="modal fade" id="purchaseModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-shopping-cart"></i> Konfirmasi Pembelian</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-product-icon"><i class="fas fa-smoking"></i></div>
+                    <div class="text-center">
+                        <h5 id="modalProductName"></h5>
+                        <p class="text-primary fs-3 fw-bold" id="modalProductPrice"></p>
+                        <p class="text-muted">Apakah Anda yakin ingin membeli produk ini?</p>
+                    </div>
+                </div>
+                <div class="modal-footer" style="gap: 15px;">
+                    <button type="button" class="btn-cancel" data-bs-dismiss="modal"><i class="fas fa-times"></i> Cancel</button>
+                    <button type="button" class="btn-confirm" id="confirmPurchase"><i class="fas fa-check"></i> Beli</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h4><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h4>
+            <button class="btn-close btn-close-white" id="closeCart"></button>
+        </div>
+        <div class="cart-body" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotal">Rp 0</span></div>
+            <button class="btn-checkout" id="checkoutBtn"><i class="fas fa-credit-card"></i> Checkout</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div style="font-size: 3rem; margin-bottom: 20px;"><i class="fas fa-smoking"></i></div>
+            <h3 style="font-weight: 700;">Secc Vape</h3>
+            <p style="opacity: 0.9;">Platform Jual Beli Vape Terpercaya</p>
+            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; display: inline-block; margin: 20px 0;">
+                <i class="fas fa-exclamation-triangle"></i> <strong>Peringatan:</strong> Hanya untuk 18+
+            </div>
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); opacity: 0.8;">
+                &copy; 2024 Secc Vape. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Products Database
+        const products = [
+            { id: 1, name: 'Vape Pod System X1', price: 250000, type: 'new', description: 'Pod system terbaru dengan teknologi canggih', icon: 'fa-vial' },
+            { id: 2, name: 'Mod Box Premium', price: 450000, type: 'new', description: 'Mod box dengan daya tinggi dan fitur lengkap', icon: 'fa-cube' },
+            { id: 3, name: 'Vape Stick Mini', price: 150000, type: 'second', description: 'Vape stick bekas terawat, kondisi 95%', icon: 'fa-prescription-bottle' },
+            { id: 4, name: 'RDA Atomizer Pro', price: 180000, type: 'new', description: 'Atomizer profesional untuk cloud chaser', icon: 'fa-circle-notch' },
+            { id: 5, name: 'Pod Refillable System', price: 200000, type: 'second', description: 'Pod system second mulus, bisa diisi ulang', icon: 'fa-battery-full' },
+            { id: 6, name: 'Vape Mod RGB', price: 550000, type: 'new', description: 'Mod dengan lampu RGB dan display OLED', icon: 'fa-lightbulb' },
+            { id: 7, name: 'Starter Kit Complete', price: 120000, type: 'second', description: 'Kit lengkap untuk pemula, kondisi baik', icon: 'fa-box-open' },
+            { id: 8, name: 'Pod Cartridge Pack', price: 280000, type: 'new', description: 'Pod cartridge berkualitas dengan kapasitas besar', icon: 'fa-flask' },
+            { id: 9, name: 'Mechanical Mod', price: 320000, type: 'second', description: 'Mechanical mod untuk advanced user', icon: 'fa-cog' },
+            { id: 10, name: 'Squonk Mod System', price: 480000, type: 'new', description: 'Squonk mod dengan sistem feeding otomatis', icon: 'fa-wind' },
+            { id: 11, name: 'Vape Pen Classic', price: 95000, type: 'second', description: 'Vape pen klasik yang ringan dan portable', icon: 'fa-pen' },
+            { id: 12, name: 'Temperature Control Mod', price: 520000, type: 'new', description: 'Mod dengan kontrol suhu presisi', icon: 'fa-thermometer-half' }
+        ];
+
+        // State Management
+        let cart = JSON.parse(localStorage.getItem('seccVapeCart')) || [];
+        let currentFilter = 'all';
+        let currentProduct = null;
+
+        // Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZSA9PiB7CiAgZS53YWl0VW50aWwoY2FjaGVzLm9wZW4oJ3NlY2MtdjEnKS50aGVuKGMgPT4gYy5hZGRBbGwoWycvJ10pKSk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCkudGhlbihyID0+IHIgfHwgZmV0Y2goZS5yZXF1ZXN0KSkpOwp9KTs=');
+        }
+
+        // Format Currency
+        const formatPrice = (price) => {
+            return 'Rp ' + price.toLocaleString('id-ID');
+        };
+
+        // Show Toast
+        const showToast = (message, type = 'success') => {
+            const toast = document.createElement('div');
+            toast.className = 'custom-toast';
+            toast.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}" 
+                   style="color: ${type === 'success' ? 'var(--success)' : 'var(--primary)'}; font-size: 1.5rem;"></i>
+                <span style="font-weight: 600;">${message}</span>
+            `;
+            document.getElementById('toastContainer').appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        };
+
+        // Update Cart Badge
+        const updateCartBadge = () => {
+            const badge = document.getElementById('cartBadge');
+            const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = total;
+            badge.style.display = total > 0 ? 'flex' : 'none';
+        };
+
+        // Save Cart to localStorage
+        const saveCart = () => {
+            localStorage.setItem('seccVapeCart', JSON.stringify(cart));
+            updateCartBadge();
+            updateCartDisplay();
+        };
+
+        // Add to Cart
+        const addToCart = (productId) => {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    icon: product.icon,
+                    quantity: 1
+                });
+            }
+
+            saveCart();
+            showToast('Produk ditambahkan ke keranjang!');
+        };
+
+        // Remove from Cart
+        const removeFromCart = (productId) => {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            showToast('Produk dihapus dari keranjang', 'info');
+        };
+
+        // Update Cart Display
+        const updateCartDisplay = () => {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h5>Keranjang Kosong</h5>
+                        <p>Belum ada produk di keranjang</p>
+                    </div>
+                `;
+                cartTotal.textContent = 'Rp 0';
+                return;
+            }
+
+            let total = 0;
+            cartItems.innerHTML = cart.map(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                return `
+                    <div class="cart-item">
+                        <div>
+                            <div style="font-weight: 700; margin-bottom: 5px;">${item.name}</div>
+                            <div style="color: var(--primary); font-weight: 600;">${formatPrice(item.price)} x ${item.quantity}</div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" 
+                                style="background: var(--danger); color: white; border: none; 
+                                       padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            cartTotal.textContent = formatPrice(total);
+        };
+
+        // Load Products
+        const loadProducts = () => {
+            const catalog = document.getElementById('productCatalog');
+            const filteredProducts = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.type === currentFilter);
+
+            if (filteredProducts.length === 0) {
+                catalog.innerHTML = `
+                    <div class="col-12">
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h3>Produk Tidak Ditemukan</h3>
+                            <p>Coba gunakan kata kunci lain</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            catalog.innerHTML = filteredProducts.map(product => `
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas ${product.icon}"></i>
+                            <span class="product-badge ${product.type}">${product.type === 'new' ? 'BARU' : 'SECOND'}</span>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-desc">${product.description}</div>
+                            <div class="product-price">${formatPrice(product.price)}</div>
+                            <button class="btn-buy" onclick="showPurchaseModal(${product.id})">
+                                <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        // Show Purchase Modal
+        const showPurchaseModal = (productId) => {
+            currentProduct = products.find(p => p.id === productId);
+            document.getElementById('modalProductName').textContent = currentProduct.name;
+            document.getElementById('modalProductPrice').textContent = formatPrice(currentProduct.price);
+            new bootstrap.Modal(document.getElementById('purchaseModal')).show();
+        };
+
+        // Search Products
+        const searchProducts = () => {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const catalog = document.getElementById('productCatalog');
+
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(searchTerm) || 
+                p.description.toLowerCase().includes(searchTerm)
+            );
+
+            if (filtered.length === 0) {
+                catalog.innerHTML = `
+                    <div class="col-12">
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h3>Produk Tidak Ditemukan</h3>
+                            <p>Tidak ada produk yang sesuai dengan pencarian "${searchTerm}"</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            catalog.innerHTML = filtered.map(product => `
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <i class="fas ${product.icon}"></i>
+                            <span class="product-badge ${product.type}">${product.type === 'new' ? 'BARU' : 'SECOND'}</span>
+                        </div>
+                        <div class="product-body">
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-desc">${product.description}</div>
+                            <div class="product-price">${formatPrice(product.price)}</div>
+                            <button class="btn-buy" onclick="showPurchaseModal(${product.id})">
+                                <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        // Event Listeners
+        document.getElementById('searchBtn').addEventListener('click', searchProducts);
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchProducts();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                loadProducts();
+            });
+        });
+
+        document.getElementById('confirmPurchase').addEventListener('click', () => {
+            if (currentProduct) {
+                addToCart(currentProduct.id);
+                bootstrap.Modal.getInstance(document.getElementById('purchaseModal')).hide();
+            }
+        });
+
+        document.getElementById('cartBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('cartSidebar').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        });
+
+        document.getElementById('closeCart').addEventListener('click', () => {
+            document.getElementById('cartSidebar').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        });
+
+        document.getElementById('overlay').addEventListener('click', () => {
+            document.getElementById('cartSidebar').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        });
+
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                showToast('Keranjang masih kosong!', 'info');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderData = {
+                items: cart,
+                total: total,
+                date: new Date().toLocaleString('id-ID')
+            };
+
+            // Save to order history
+            let orders = JSON.parse(localStorage.getItem('seccVapeOrders')) || [];
+            orders.push(orderData);
+            localStorage.setItem('seccVapeOrders', JSON.stringify(orders));
+
+            // Clear cart
+            cart = [];
+            saveCart();
+
+            // Close sidebar
+            document.getElementById('cartSidebar').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+
+            // Show success message
+            showToast(`Checkout berhasil! Total: ${formatPrice(total)}`);
+
+            // Optional: Redirect or show order confirmation
+            setTimeout(() => {
+                alert(`Terima kasih telah berbelanja di Secc Vape!\n\nTotal Pembayaran: ${formatPrice(total)}\n\nPesanan Anda sedang diproses.`);
+            }, 500);
+        });
+
+        // Initialize
+        loadProducts();
+        updateCartBadge();
+        updateCartDisplay();
+    </script>
+</body>
+</html>
